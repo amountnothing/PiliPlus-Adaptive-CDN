@@ -402,6 +402,14 @@
 - 诊断日志（日志模式，仅状态切换摘要）：`LiveDm:`（布局、弹幕层创建/销毁、被阻断原因与条数、断线/重连）、`Resume:`（起播来源、seek、resumeAt、首个位置、离开心跳含 login/historyPause）。
 - 竖屏看竖屏直播（PP 布局、非全屏）按上游设计不挂滚动弹幕层，只显示左下聊天；如需显示需另改。
 
+### 2026-12-13 上游 2.2.1 同步（PR #9）
+
+- 合并上游 `217fb54`（Release 2.2.1，27 提交）。上游把直播间控制器拆成 `lib/pages/live_room/controller_mixin/*`：
+  弹幕重连与 `LiveDm:` 诊断在 `dm_stream.dart`，屏蔽规则异常捕获与空关键词过滤在 `block.dart`，
+  `debugLoadStreamAndRules`（规则不阻塞流加载）在 `controller.dart`。屏蔽规则拉取条件沿用上游 `isMainLogin`。
+- 上游回退了桌面窗口最小尺寸/位置功能（#3478、#3533），`lib/utils/desktop/window_bounds.dart` 及其测试随之删除。
+- 验证：本地 analyze 0 error、`flutter test` 140/140；PR CI 两项通过；用户真机确认无问题后合并。
+
 ### 继续项目时先做什么
 
 1. 按 `AGENTS.md`「开工」步骤读取文档并检查工作树。
