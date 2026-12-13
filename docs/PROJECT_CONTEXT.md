@@ -410,6 +410,15 @@
 - 上游回退了桌面窗口最小尺寸/位置功能（#3478、#3533），`lib/utils/desktop/window_bounds.dart` 及其测试随之删除。
 - 验证：本地 analyze 0 error、`flutter test` 140/140；PR CI 两项通过；用户真机确认无问题后合并。
 
+### 2026-12-13 后台播放断播/卡住（PR #8）
+
+- 后台重连（8 秒检查）原先一次缓冲/暂停/无进度或任一 mpv 网络错误就整段 `refreshPlayer()` 重开，丢弃缓存并打断 Relay 换源，弱网下形成重开循环。
+  现在自适应点播（`Pref.adaptivePlayback && !isLive && NetworkSource`）只在连续 3 次（约 24 秒）无进度或数据错误时重开；Relay 侧 mpv 报错不再立即重开。非自适应与直播保持原行为。
+- 仍请求播放时的原生短暂暂停按 buffering 报给通知栏，避免 `androidStopForegroundOnPause` 退出前台服务（后台无法再启动）；手动暂停与生命周期/音频焦点打断仍报 paused。
+- 日志：`Background: enter/exit ...`、`Background: native paused while playback requested ...`、`BackgroundReconnect: background stall ...`。
+- PR 测试包（`pr-check.yml`）自 2026-11-22 起与正式版同包名、同 versionCode 规则，调试签名，覆盖正式版需绕过签名校验。
+- 用户真机：后台播放“大幅好转、没有问题”。
+
 ### 继续项目时先做什么
 
 1. 按 `AGENTS.md`「开工」步骤读取文档并检查工作树。
