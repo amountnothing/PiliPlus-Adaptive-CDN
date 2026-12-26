@@ -1,6 +1,6 @@
 # PiliPlus Adaptive CDN 项目上下文
 
-更新时间：2026-11-08
+更新时间：2026-12-26
 用途：给人和 AI agent 快速恢复项目上下文，避免长对话压缩后丢失关键记忆。
 
 - 唯一源码基准：GitHub `amountnothing/PiliPlus-Adaptive-CDN` 的 `main` 分支。
@@ -418,6 +418,11 @@
 - 日志：`Background: enter/exit ...`、`Background: native paused while playback requested ...`、`BackgroundReconnect: background stall ...`。
 - PR 测试包（`pr-check.yml`）自 2026-11-22 起与正式版同包名、同 versionCode 规则，调试签名，覆盖正式版需绕过签名校验。
 - 用户真机：后台播放“大幅好转、没有问题”。
+
+### 2026-12-26 上游 2.2.2-pre 同步
+
+- 上游 `217fb54f5..531510cc8` 共 62 个提交，标签为 `2.2.2-pre`，应用版本为 `2.2.2`。Android 构建使用 Flutter 3.50.4、JDK 21、Gradle 9.5.0、AGP 9.3.1 和 Kotlin 2.4.20。单测环境同步应用上游 Cupertino 导航栏补丁，匹配 Flutter 的 `childExtent` 参数。
+- 离线播放使用 `FileSource.fromEntry`，在线播放保留 Relay 地址和带宽参数。保留手动暂停与后台恢复保护、单轨停滞保护、预测返回和直播弹幕重连，接入上游播放器工具栏、直播布局和滚动控制器。
 
 ### 继续项目时先做什么
 

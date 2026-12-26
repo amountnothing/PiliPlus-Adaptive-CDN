@@ -72,9 +72,7 @@ jobs:
         run: flutter pub get
 
 
-      # material_ui is a pub package this fork patches in place (9 non-iOS
-      # patches under lib/scripts/material/). Locate the resolved package dir in
-      # the pub cache instead of assuming a fixed version.
+      # Patch the UI packages to match the Flutter framework changes.
       - name: Apply material_ui patches
         run: |
           set -euo pipefail
@@ -84,6 +82,13 @@ jobs:
           echo "material_ui dir: $UI_DIR"
           grep -m1 '^version:' "$UI_DIR/pubspec.yaml" || true
           lib/scripts/apply-flutter-patches.sh material "$UI_DIR"
+
+      - name: Apply Cupertino navigation bar patch
+        run: |
+          set -euo pipefail
+          UI_DIR="$(jq -er '.packages[] | select(.name == "cupertino_ui") | .rootUri | sub("^file://"; "")' .dart_tool/package_config.json)"
+          PATCH_DIR=lib/scripts/cupertino PATCH_GLOB=nav_bar.patch \
+            lib/scripts/apply-flutter-patches.sh custom "$UI_DIR"
 
       # Advisory only: this fork's full-project analyze baseline is not clean
       # (pre-existing issues predate the adaptive changes). A red analyze here
@@ -115,7 +120,7 @@ jobs:
         uses: actions/setup-java@v5
         with:
           distribution: zulu
-          java-version: "17"
+          java-version: "21"
           cache: gradle
           cache-dependency-path: |
             android/*.gradle*

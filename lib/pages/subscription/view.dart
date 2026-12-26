@@ -31,7 +31,7 @@ class _SubPageState extends State<SubPage> with GridMixin {
           scrollCacheExtent: Style.feedCacheExtent,
           physics: const AlwaysScrollableScrollPhysics(),
           slivers: [
-            ViewSliverSafeArea(
+            ViewSliverSafeArea.all(
               sliver: Obx(
                 () => _buildBody(_subController.loadingState.value),
               ),

@@ -15,7 +15,6 @@ mixin _LiveDMStreamMixin
   Timer? _msgReconnectTimer;
   int _msgReconnectAttempt = 0;
 
-  late final headerKey = GlobalKey<TimeBatteryMixin>();
   late final RxString title = ''.obs;
   late final RxnString onlineCount = RxnString();
   late final RxnString watchedShow = RxnString();
