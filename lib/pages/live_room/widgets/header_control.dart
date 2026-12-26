@@ -458,6 +458,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
                                                     formatIndex: fi,
                                                     codecIndex: ci,
                                                     liveUrlIndex: ui,
+                                                    manual: true,
                                                   );
                                                   GStorage.setting.put(
                                                     SettingBoxKey.liveStream,

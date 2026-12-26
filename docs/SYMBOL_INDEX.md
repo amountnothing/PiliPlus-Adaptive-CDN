@@ -1,6 +1,6 @@
 # PiliPlus class and function index
 
-Generated: 2026-12-26 15:19:24 +01:00
+Generated: 2026-12-26 21:42:50 +01:00
 
 Handwritten sources include types and recognizable named functions/methods. Generated protobuf, JSON, and plugin registration files list top-level types only. Local closures, operators, and multiline anonymous functions remain discoverable in source.
 
@@ -11829,20 +11829,20 @@ Handwritten sources include types and recognizable named functions/methods. Gene
 - L99 - `void startService({bool startTrace = true, bool startDM = true}) {` - starts or initializes state and resources
 - L105 - `void stopService({bool stopTrace = true, bool stopDM = true}) {` - stops, releases, or resets state and resources
 - L112 - `void onInit() {` - starts or initializes state and resources
-- L122 - `Future<void>? playerInit({` - handles interaction, lifecycle, or playback events
-- L138 - `Future<void> queryLiveUrl({bool autoFullScreenFlag = false}) async {` - reads, requests, or synchronizes data
-- L193 - `Future<void> debugLoadStreamAndRules(` - performs one operation in its enclosing type or module
-- L211 - `void _initStreamIndex() {` - performs one operation in its enclosing type or module
-- L238 - `Future<void>? initLiveUrl({` - starts or initializes state and resources
-- L262 - `Future<void> queryLiveInfoH5() async {` - reads, requests, or synchronizes data
-- L274 - `void _showDialog(String title) {` - performs one operation in its enclosing type or module
-- L304 - `void onClose() {` - stops, releases, or resets state and resources
-- L310 - `Future<void>? changeQn(LiveQuality qn) {` - performs one operation in its enclosing type or module
-- L318 - `void toastNotLogin() {` - performs one operation in its enclosing type or module
-- L322 - `void onSendDanmaku([bool fromEmote = false]) {` - handles interaction, lifecycle, or playback events
-- L359 - `void onAtUser(DanmakuMsg item) {` - handles interaction, lifecycle, or playback events
-- L371 - `void reportSC(SuperChatItem item) {` - performs one operation in its enclosing type or module
-- L395 - `void toggleDanmaku() {` - handles interaction, lifecycle, or playback events
+- L129 - `Future<void>? playerInit({` - handles interaction, lifecycle, or playback events
+- L157 - `Future<void> queryLiveUrl({bool autoFullScreenFlag = false}) async {` - reads, requests, or synchronizes data
+- L219 - `Future<void> debugLoadStreamAndRules(` - performs one operation in its enclosing type or module
+- L236 - `void _initStreamIndex() {` - performs one operation in its enclosing type or module
+- L263 - `Future<void>? initLiveUrl({` - starts or initializes state and resources
+- L315 - `Future<void> queryLiveInfoH5() async {` - reads, requests, or synchronizes data
+- L327 - `void _showDialog(String title) {` - performs one operation in its enclosing type or module
+- L357 - `void onClose() {` - stops, releases, or resets state and resources
+- L363 - `Future<void>? changeQn(LiveQuality qn) {` - performs one operation in its enclosing type or module
+- L371 - `void toastNotLogin() {` - performs one operation in its enclosing type or module
+- L375 - `void onSendDanmaku([bool fromEmote = false]) {` - handles interaction, lifecycle, or playback events
+- L412 - `void onAtUser(DanmakuMsg item) {` - handles interaction, lifecycle, or playback events
+- L424 - `void reportSC(SuperChatItem item) {` - performs one operation in its enclosing type or module
+- L448 - `void toggleDanmaku() {` - handles interaction, lifecycle, or playback events
 
 ## `lib/pages/live_room/controller_mixin/block.dart`
 
@@ -11935,6 +11935,12 @@ Handwritten sources include types and recognizable named functions/methods. Gene
 - L61 - `void _stopLiveTraceTimer() {` - performs one operation in its enclosing type or module
 - L66 - `Future<void> _onLiveTrace([_]) async {` - performs one operation in its enclosing type or module
 
+## `lib/pages/live_room/live_stream_routes.dart`
+
+- L5 - **class `LiveStreamRoutes`** - source type; see its file and CODEBASE_REFERENCE.md for boundaries
+- L6 - `LiveStreamRoutes(this.item, int initialIndex, {required bool manual})` - performs one operation in its enclosing type or module
+- L20 - `String? recover(String currentUrl) {` - switches, recovers, or refreshes runtime state
+
 ## `lib/pages/live_room/medal/medal_mixin.dart`
 
 - L13 - **mixin `LiveMedalMixin`** - behavior shared by multiple classes
@@ -11998,42 +12004,42 @@ Handwritten sources include types and recognizable named functions/methods. Gene
 - L144 - `void _onPopPopupRoute() {` - performs one operation in its enclosing type or module
 - L152 - `void didPopNext() {` - handles interaction, lifecycle, or playback events
 - L158 - `Future<void> _onPopNext() async {` - performs one operation in its enclosing type or module
-- L185 - `void didPushNext() {` - handles interaction, lifecycle, or playback events
-- L195 - `void playerListener(PlayerStatus status) {` - handles interaction, lifecycle, or playback events
-- L208 - `void dispose() {` - stops, releases, or resets state and resources
-- L230 - `void didChangeAppLifecycleState(AppLifecycleState state) {` - handles interaction, lifecycle, or playback events
-- L247 - `Widget build(BuildContext context) {` - builds UI or state
-- L260 - `Widget _playerBuilder(Alignment alignment, bool needDm, bool isPipMode) {` - performs one operation in its enclosing type or module
-- L302 - `Widget videoPlayerPanel(` - performs one operation in its enclosing type or module
-- L377 - `Widget? _buildFSSC() {` - performs one operation in its enclosing type or module
-- L419 - `Widget _buildBackground() {` - performs one operation in its enclosing type or module
-- L441 - `Widget _onBuild() {` - performs one operation in its enclosing type or module
-- L479 - `Widget _onlineBuilder() {` - performs one operation in its enclosing type or module
-- L494 - `void _showRank() {` - performs one operation in its enclosing type or module
-- L513 - `Widget _buildTitle() {` - performs one operation in its enclosing type or module
-- L567 - `Widget _buildAppBar(bool isFullScreen) {` - performs one operation in its enclosing type or module
-- L669 - `Widget _buildChatWidget({bool isPP = false}) {` - performs one operation in its enclosing type or module
-- L686 - `Widget _buildDmBtn() {` - performs one operation in its enclosing type or module
-- L713 - `Widget _buildInputWidget() {` - performs one operation in its enclosing type or module
-- L778 - `Widget likeBtn() {` - performs one operation in its enclosing type or module
-- L840 - `static WidgetStateProperty<Color?>? _overlayColor(ColorScheme colorScheme) =>` - performs one operation in its enclosing type or module
-- L857 - **class `_BorderIndicator`** - reusable UI or rendering component
-- L858 - `const _BorderIndicator({` - performs one operation in its enclosing type or module
-- L867 - `RenderObject createRenderObject(BuildContext context) {` - performs one operation in its enclosing type or module
-- L875 - `void updateRenderObject(` - updates, stores, or records state
-- L885 - **class `_RenderBorderIndicator`** - reusable UI or rendering component
-- L886 - `_RenderBorderIndicator({` - performs one operation in its enclosing type or module
-- L893 - `set radius(Radius value) {` - performs one operation in its enclosing type or module
-- L901 - `set isLeft(bool value) {` - predicate, validation, or lookup
-- L908 - `void performLayout() {` - performs one operation in its enclosing type or module
-- L913 - `void paint(PaintingContext context, Offset offset) {` - performs one operation in its enclosing type or module
-- L937 - **class `LiveDanmaku`** - source type; see its file and CODEBASE_REFERENCE.md for boundaries
-- L943 - `const LiveDanmaku({` - performs one operation in its enclosing type or module
-- L952 - `State<LiveDanmaku> createState() => _LiveDanmakuState();` - builds UI or state
-- L957 - **class `_LiveDanmakuState`** - data structure or state carrier
-- L962 - `void dispose() {` - stops, releases, or resets state and resources
-- L971 - `void didUpdateWidget(LiveDanmaku oldWidget) {` - handles interaction, lifecycle, or playback events
-- L982 - `Widget build(BuildContext context) {` - builds UI or state
+- L189 - `void didPushNext() {` - handles interaction, lifecycle, or playback events
+- L199 - `void playerListener(PlayerStatus status) {` - handles interaction, lifecycle, or playback events
+- L212 - `void dispose() {` - stops, releases, or resets state and resources
+- L236 - `void didChangeAppLifecycleState(AppLifecycleState state) {` - handles interaction, lifecycle, or playback events
+- L253 - `Widget build(BuildContext context) {` - builds UI or state
+- L266 - `Widget _playerBuilder(Alignment alignment, bool needDm, bool isPipMode) {` - performs one operation in its enclosing type or module
+- L308 - `Widget videoPlayerPanel(` - performs one operation in its enclosing type or module
+- L383 - `Widget? _buildFSSC() {` - performs one operation in its enclosing type or module
+- L425 - `Widget _buildBackground() {` - performs one operation in its enclosing type or module
+- L447 - `Widget _onBuild() {` - performs one operation in its enclosing type or module
+- L485 - `Widget _onlineBuilder() {` - performs one operation in its enclosing type or module
+- L500 - `void _showRank() {` - performs one operation in its enclosing type or module
+- L519 - `Widget _buildTitle() {` - performs one operation in its enclosing type or module
+- L573 - `Widget _buildAppBar(bool isFullScreen) {` - performs one operation in its enclosing type or module
+- L675 - `Widget _buildChatWidget({bool isPP = false}) {` - performs one operation in its enclosing type or module
+- L692 - `Widget _buildDmBtn() {` - performs one operation in its enclosing type or module
+- L719 - `Widget _buildInputWidget() {` - performs one operation in its enclosing type or module
+- L784 - `Widget likeBtn() {` - performs one operation in its enclosing type or module
+- L846 - `static WidgetStateProperty<Color?>? _overlayColor(ColorScheme colorScheme) =>` - performs one operation in its enclosing type or module
+- L863 - **class `_BorderIndicator`** - reusable UI or rendering component
+- L864 - `const _BorderIndicator({` - performs one operation in its enclosing type or module
+- L873 - `RenderObject createRenderObject(BuildContext context) {` - performs one operation in its enclosing type or module
+- L881 - `void updateRenderObject(` - updates, stores, or records state
+- L891 - **class `_RenderBorderIndicator`** - reusable UI or rendering component
+- L892 - `_RenderBorderIndicator({` - performs one operation in its enclosing type or module
+- L899 - `set radius(Radius value) {` - performs one operation in its enclosing type or module
+- L907 - `set isLeft(bool value) {` - predicate, validation, or lookup
+- L914 - `void performLayout() {` - performs one operation in its enclosing type or module
+- L919 - `void paint(PaintingContext context, Offset offset) {` - performs one operation in its enclosing type or module
+- L943 - **class `LiveDanmaku`** - source type; see its file and CODEBASE_REFERENCE.md for boundaries
+- L949 - `const LiveDanmaku({` - performs one operation in its enclosing type or module
+- L958 - `State<LiveDanmaku> createState() => _LiveDanmakuState();` - builds UI or state
+- L963 - **class `_LiveDanmakuState`** - data structure or state carrier
+- L968 - `void dispose() {` - stops, releases, or resets state and resources
+- L977 - `void didUpdateWidget(LiveDanmaku oldWidget) {` - handles interaction, lifecycle, or playback events
+- L988 - `Widget build(BuildContext context) {` - builds UI or state
 
 ## `lib/pages/live_room/widgets/bottom_control.dart`
 
@@ -12070,8 +12076,8 @@ Handwritten sources include types and recognizable named functions/methods. Gene
 - L241 - `Widget _moreBtn(bool isFSOrPip, NativePlayer player) {` - performs one operation in its enclosing type or module
 - L297 - `Widget build(BuildContext context) {` - builds UI or state
 - L332 - `void _showLiveStreamDialog() {` - performs one operation in its enclosing type or module
-- L494 - **class `_ExpansionTile`** - reusable UI or rendering component
-- L495 - `const _ExpansionTile({` - performs one operation in its enclosing type or module
+- L495 - **class `_ExpansionTile`** - reusable UI or rendering component
+- L496 - `const _ExpansionTile({` - performs one operation in its enclosing type or module
 
 ## `lib/pages/live_room/widgets/live_player_layout.dart`
 
@@ -16169,120 +16175,134 @@ Handwritten sources include types and recognizable named functions/methods. Gene
 
 ## `lib/plugin/pl_player/controller.dart`
 
-- L79 - **class `WakelockPlusGateway`** - source type; see its file and CODEBASE_REFERENCE.md for boundaries
-- L80 - `const WakelockPlusGateway();` - performs one operation in its enclosing type or module
-- L83 - `Future<void> enable() => WakelockPlus.enable();` - performs one operation in its enclosing type or module
-- L86 - `Future<void> disable() => WakelockPlus.disable();` - performs one operation in its enclosing type or module
-- L89 - **typedef `PlayCallback`** - callback or type alias
-- L90 - **typedef `PlayerErrorCallback`** - callback or type alias
-- L91 - **typedef `PlayOwner`** - callback or type alias
-- L93 - **class `PlPlayerController`** - page or business state controller
-- L140 - `void updateDuration(Duration value) {` - updates, stores, or records state
-- L245 - `set isVertical(bool value) {` - predicate, validation, or lookup
-- L263 - `nativeapi.Rectangle _adjustPipBounds(` - performs one operation in its enclosing type or module
-- L308 - `bool updatePipBounds(Window window) {` - updates, stores, or records state
-- L318 - `void setAlwaysOnTop(bool value, {Window? window}) {` - updates, stores, or records state
-- L326 - `void exitDesktopPip() {` - handles interaction, lifecycle, or playback events
-- L340 - `void enterDesktopPip() {` - handles interaction, lifecycle, or playback events
-- L387 - `void toggleDesktopPip() {` - handles interaction, lifecycle, or playback events
-- L406 - `static bool _isVideoPage(String routeName) {` - performs one operation in its enclosing type or module
-- L410 - `void enterPip({bool autoEnter = false}) {` - handles interaction, lifecycle, or playback events
-- L434 - `void _disableAutoEnterPip() {` - performs one operation in its enclosing type or module
-- L444 - `Map<String, Object> _iosPipState(PlayerState state, [Duration? position]) {` - performs one operation in its enclosing type or module
-- L455 - `void _updateIOSPip([Duration? position]) {` - performs one operation in its enclosing type or module
-- L598 - `void updateSubtitleStyle() {` - updates, stores, or records state
-- L602 - `void onUpdatePadding(EdgeInsets padding) {` - handles interaction, lifecycle, or playback events
-- L611 - `static bool instanceExists() {` - performs one operation in its enclosing type or module
-- L615 - `static void setPlayCallBack(` - updates, stores, or records state
-- L627 - `static Future<void>? playIfExists() {` - handles interaction, lifecycle, or playback events
-- L632 - `static PlayerStatus? getPlayerStatusIfExists() {` - reads, requests, or synchronizes data
-- L636 - `static Future<void>? pauseIfExists({` - handles interaction, lifecycle, or playback events
-- L646 - `static Future<void>? seekToIfExists(Duration position) {` - handles interaction, lifecycle, or playback events
-- L650 - `static double? getVolumeIfExists() {` - reads, requests, or synchronizes data
-- L654 - `static Future<void>? setVolumeIfExists(` - updates, stores, or records state
-- L669 - `void _stopOrientationListener() {` - performs one operation in its enclosing type or module
-- L674 - `void _onOrientationChanged(OrientationParams param) {` - performs one operation in its enclosing type or module
-- L716 - `PlPlayerController._() {` - performs one operation in its enclosing type or module
-- L739 - `void _onUserLeaveHint() {` - performs one operation in its enclosing type or module
-- L746 - `static PlPlayerController getInstance({bool isLive = false}) {` - reads, requests, or synchronizes data
-- L760 - `Future<void> setDataSource(` - updates, stores, or records state
-- L925 - `Future<void> setShader([SuperResolutionType? type, NativePlayer? pp]) async {` - updates, stores, or records state
-- L961 - `Future<Player> _initPlayer() async {` - performs one operation in its enclosing type or module
-- L1013 - `Future<bool> _createVideoController(` - performs one operation in its enclosing type or module
-- L1095 - `void _checkpointForRebuild() {` - switches, recovers, or refreshes runtime state
-- L1116 - `void _clearRebuildCheckpoint() {` - switches, recovers, or refreshes runtime state
-- L1122 - `void _setPendingResume(int? targetCid, Duration? position) {` - switches, recovers, or refreshes runtime state
-- L1131 - `void _clearPendingResume() {` - switches, recovers, or refreshes runtime state
-- L1136 - `Future<void>? refreshPlayer() {` - switches, recovers, or refreshes runtime state
-- L1181 - `Future<void> stopCurrentSource() async {` - stops, releases, or resets state and resources
-- L1190 - `Future<void> _initializePlayer(int autoplayGeneration) async {` - performs one operation in its enclosing type or module
-- L1224 - `void _syncWakelock() {` - performs one operation in its enclosing type or module
-- L1241 - `void _updatePlaybackState({` - performs one operation in its enclosing type or module
-- L1289 - `void _onNativePlayingChanged(bool playing) {` - performs one operation in its enclosing type or module
-- L1343 - `void _reconcileNativePlaying(String reason) {` - performs one operation in its enclosing type or module
-- L1359 - `void _startListeners(NativePlayer player) {` - performs one operation in its enclosing type or module
-- L1548 - `void _removeListeners() {` - performs one operation in its enclosing type or module
-- L1554 - `void onAppLifecycleState(AppLifecycleState state) {` - handles interaction, lifecycle, or playback events
-- L1586 - `void _cancelPlaybackRecoveryWatch() {` - switches, recovers, or refreshes runtime state
-- L1592 - `void _startPlaybackRecoveryWatch() {` - switches, recovers, or refreshes runtime state
-- L1605 - `Future<void> checkPlaybackRecovery() async {` - reads, requests, or synchronizes data
-- L1707 - `Future<void> resumeAfterLifecyclePause({` - switches, recovers, or refreshes runtime state
-- L1778 - `void _startBackgroundReconnectTimer() {` - performs one operation in its enclosing type or module
-- L1788 - `void _stopBackgroundReconnectTimer() {` - performs one operation in its enclosing type or module
-- L1795 - `void _checkBackgroundReconnect() {` - performs one operation in its enclosing type or module
-- L1823 - `void _backgroundReconnectNow(String reason) {` - performs one operation in its enclosing type or module
-- L1845 - `bool _isBackgroundNetworkError(String event) {` - performs one operation in its enclosing type or module
-- L1856 - `void _cancelSubForSeek() {` - performs one operation in its enclosing type or module
-- L1863 - `Future<void> seek(Duration position, {bool isSeek = false}) async {` - handles interaction, lifecycle, or playback events
-- L1887 - `Future<void> seekTo(Duration position, {bool isSeek = true}) async {` - handles interaction, lifecycle, or playback events
-- L1913 - `Future<void> setPlaybackSpeed(double speed) async {` - updates, stores, or records state
-- L1934 - `Future<void> play({` - handles interaction, lifecycle, or playback events
-- L1967 - `Future<void> pause({bool notify = true, bool isInterrupt = false}) async {` - handles interaction, lifecycle, or playback events
-- L1989 - `void hideTaskControls() {` - handles interaction, lifecycle, or playback events
-- L1999 - `void onSeekStart(int seekFrom) {` - handles interaction, lifecycle, or playback events
-- L2004 - `void onSeekEnd() {` - handles interaction, lifecycle, or playback events
-- L2016 - `Future<void> setVolume(double volume, {bool showIndicator = true}) async {` - updates, stores, or records state
-- L2045 - `void toggleVideoFit(VideoFitType value) {` - handles interaction, lifecycle, or playback events
-- L2052 - `void _initVideoFit() {` - performs one operation in its enclosing type or module
-- L2061 - `void setBackgroundPlay(bool val) {` - updates, stores, or records state
-- L2068 - `set controls(bool visible) {` - performs one operation in its enclosing type or module
-- L2077 - `void cancelLongPressTimer() {` - stops, releases, or resets state and resources
-- L2083 - `Future<void> setLongPressStatus(bool val) async {` - updates, stores, or records state
-- L2112 - `void toggleDanmaku() {` - handles interaction, lifecycle, or playback events
-- L2126 - `Future<void> onDoubleTapCenter() async {` - handles interaction, lifecycle, or playback events
-- L2140 - `void onDoubleTapSeekBackward() {` - handles interaction, lifecycle, or playback events
-- L2144 - `void onDoubleTapSeekForward() {` - handles interaction, lifecycle, or playback events
-- L2148 - `void onForward(Duration duration) {` - handles interaction, lifecycle, or playback events
-- L2152 - `void onBackward(Duration duration) {` - handles interaction, lifecycle, or playback events
-- L2156 - `void multiBackwardStart([_]) {` - performs one operation in its enclosing type or module
-- L2161 - `void multiBackwardEnd() {` - performs one operation in its enclosing type or module
-- L2170 - `void onForwardBackward(Duration duration) {` - handles interaction, lifecycle, or playback events
-- L2176 - `void doubleTapFuc(DoubleTapType type) {` - performs one operation in its enclosing type or module
-- L2197 - `void onLockControl(bool val) {` - handles interaction, lifecycle, or playback events
-- L2206 - `void _setFullScreen(bool val) {` - performs one operation in its enclosing type or module
-- L2217 - `Future<void>? changeOrientation({` - performs one operation in its enclosing type or module
-- L2250 - `Future<void> triggerFullScreen({` - performs one operation in its enclosing type or module
-- L2292 - `void addPositionListener(ValueChanged<Duration> listener) {` - updates, stores, or records state
-- L2297 - `void removePositionListener(ValueChanged<Duration> listener) =>` - stops, releases, or resets state and resources
-- L2300 - `void addStatusLister(ValueChanged<PlayerStatus> listener) {` - updates, stores, or records state
-- L2305 - `void removeStatusLister(ValueChanged<PlayerStatus> listener) =>` - stops, releases, or resets state and resources
-- L2309 - `Future<void>? makeHeartBeat(` - performs one operation in its enclosing type or module
-- L2328 - `Future<void> send() {` - performs one operation in its enclosing type or module
-- L2369 - `void setPlayRepeat(PlayRepeat type) {` - updates, stores, or records state
-- L2374 - `void putSubtitleSettings() {` - updates, stores, or records state
-- L2389 - `Future<void>? resetScreenRotation() {` - stops, releases, or resets state and resources
-- L2397 - `void onCloseAll() {` - stops, releases, or resets state and resources
-- L2404 - `void dispose() {` - stops, releases, or resets state and resources
-- L2465 - `static void updatePlayCount() {` - updates, stores, or records state
-- L2473 - `void setContinuePlayInBackground() {` - updates, stores, or records state
-- L2490 - `void updatePreviewIndex(int seconds) {` - updates, stores, or records state
-- L2510 - `void hidePreviewIfNeeded() {` - handles interaction, lifecycle, or playback events
-- L2516 - `void hidePreview() {` - handles interaction, lifecycle, or playback events
-- L2521 - `void _clearPreview() {` - performs one operation in its enclosing type or module
-- L2531 - `Future<void> getVideoShot() async {` - reads, requests, or synchronizes data
-- L2536 - `Future<void> takeScreenshot() async {` - performs one operation in its enclosing type or module
-- L2547 - `Future<void> save() async {` - updates, stores, or records state
-- L2594 - `void onPopInvokedWithResult(bool didPop, Object? result) {` - handles interaction, lifecycle, or playback events
+- L80 - **class `WakelockPlusGateway`** - source type; see its file and CODEBASE_REFERENCE.md for boundaries
+- L81 - `const WakelockPlusGateway();` - performs one operation in its enclosing type or module
+- L84 - `Future<void> enable() => WakelockPlus.enable();` - performs one operation in its enclosing type or module
+- L87 - `Future<void> disable() => WakelockPlus.disable();` - performs one operation in its enclosing type or module
+- L90 - **typedef `PlayCallback`** - callback or type alias
+- L91 - **typedef `PlayerErrorCallback`** - callback or type alias
+- L92 - **typedef `PlayOwner`** - callback or type alias
+- L94 - **class `PlPlayerController`** - page or business state controller
+- L141 - `void updateDuration(Duration value) {` - updates, stores, or records state
+- L230 - `void debugAttachPlayer(Player player) {` - performs one operation in its enclosing type or module
+- L255 - `set isVertical(bool value) {` - predicate, validation, or lookup
+- L273 - `nativeapi.Rectangle _adjustPipBounds(` - performs one operation in its enclosing type or module
+- L318 - `bool updatePipBounds(Window window) {` - updates, stores, or records state
+- L328 - `void setAlwaysOnTop(bool value, {Window? window}) {` - updates, stores, or records state
+- L336 - `void exitDesktopPip() {` - handles interaction, lifecycle, or playback events
+- L350 - `void enterDesktopPip() {` - handles interaction, lifecycle, or playback events
+- L397 - `void toggleDesktopPip() {` - handles interaction, lifecycle, or playback events
+- L416 - `static bool _isVideoPage(String routeName) {` - performs one operation in its enclosing type or module
+- L420 - `void enterPip({bool autoEnter = false}) {` - handles interaction, lifecycle, or playback events
+- L444 - `void _disableAutoEnterPip() {` - performs one operation in its enclosing type or module
+- L454 - `Map<String, Object> _iosPipState(PlayerState state, [Duration? position]) {` - performs one operation in its enclosing type or module
+- L465 - `void _updateIOSPip([Duration? position]) {` - performs one operation in its enclosing type or module
+- L608 - `void updateSubtitleStyle() {` - updates, stores, or records state
+- L612 - `void onUpdatePadding(EdgeInsets padding) {` - handles interaction, lifecycle, or playback events
+- L621 - `static bool instanceExists() {` - performs one operation in its enclosing type or module
+- L625 - `static void setPlayCallBack(` - updates, stores, or records state
+- L637 - `static Future<void>? playIfExists() {` - handles interaction, lifecycle, or playback events
+- L642 - `static PlayerStatus? getPlayerStatusIfExists() {` - reads, requests, or synchronizes data
+- L646 - `static Future<void>? pauseIfExists({` - handles interaction, lifecycle, or playback events
+- L656 - `static Future<void>? seekToIfExists(Duration position) {` - handles interaction, lifecycle, or playback events
+- L660 - `static double? getVolumeIfExists() {` - reads, requests, or synchronizes data
+- L664 - `static Future<void>? setVolumeIfExists(` - updates, stores, or records state
+- L679 - `void _stopOrientationListener() {` - performs one operation in its enclosing type or module
+- L684 - `void _onOrientationChanged(OrientationParams param) {` - performs one operation in its enclosing type or module
+- L726 - `PlPlayerController._() {` - performs one operation in its enclosing type or module
+- L749 - `void _onUserLeaveHint() {` - performs one operation in its enclosing type or module
+- L756 - `static PlPlayerController getInstance({bool isLive = false}) {` - reads, requests, or synchronizes data
+- L770 - `Future<void> setDataSource(` - updates, stores, or records state
+- L952 - `Future<void> setShader([SuperResolutionType? type, NativePlayer? pp]) async {` - updates, stores, or records state
+- L988 - `Future<Player> _initPlayer() async {` - performs one operation in its enclosing type or module
+- L1039 - `Future<bool> _createVideoController(` - performs one operation in its enclosing type or module
+- L1121 - `void _checkpointForRebuild() {` - switches, recovers, or refreshes runtime state
+- L1142 - `void _clearRebuildCheckpoint() {` - switches, recovers, or refreshes runtime state
+- L1148 - `void _setPendingResume(int? targetCid, Duration? position) {` - switches, recovers, or refreshes runtime state
+- L1157 - `void _clearPendingResume() {` - switches, recovers, or refreshes runtime state
+- L1162 - `Future<void> _reopenLive(String url, {LivePlaybackRecovery? recovery}) =>` - performs one operation in its enclosing type or module
+- L1173 - `Future<void>? refreshPlayer() {` - switches, recovers, or refreshes runtime state
+- L1224 - `Future<void> stopCurrentSource() async {` - stops, releases, or resets state and resources
+- L1233 - `Future<void> _initializePlayer(` - performs one operation in its enclosing type or module
+- L1279 - `void _syncWakelock() {` - performs one operation in its enclosing type or module
+- L1296 - `void _updatePlaybackState({` - performs one operation in its enclosing type or module
+- L1344 - `void _onNativePlayingChanged(bool playing) {` - performs one operation in its enclosing type or module
+- L1398 - `void _reconcileNativePlaying(String reason) {` - performs one operation in its enclosing type or module
+- L1413 - `void _finishPlayback() {` - performs one operation in its enclosing type or module
+- L1432 - `void _startListeners(NativePlayer player) {` - performs one operation in its enclosing type or module
+- L1622 - `void _removeListeners() {` - performs one operation in its enclosing type or module
+- L1628 - `void onAppLifecycleState(AppLifecycleState state) {` - handles interaction, lifecycle, or playback events
+- L1660 - `void _cancelPlaybackRecoveryWatch() {` - switches, recovers, or refreshes runtime state
+- L1666 - `void _watchLivePlayback(LivePlaybackRecovery recovery) {` - performs one operation in its enclosing type or module
+- L1711 - `void _startPlaybackRecoveryWatch() {` - switches, recovers, or refreshes runtime state
+- L1730 - `Future<void> checkPlaybackRecovery() async {` - reads, requests, or synchronizes data
+- L1832 - `Future<void> resumeAfterLifecyclePause({` - switches, recovers, or refreshes runtime state
+- L1904 - `void _startBackgroundReconnectTimer() {` - performs one operation in its enclosing type or module
+- L1914 - `void _stopBackgroundReconnectTimer() {` - performs one operation in its enclosing type or module
+- L1921 - `void _checkBackgroundReconnect() {` - performs one operation in its enclosing type or module
+- L1947 - `void _backgroundReconnectNow(String reason) {` - performs one operation in its enclosing type or module
+- L1969 - `bool _isBackgroundNetworkError(String event) {` - performs one operation in its enclosing type or module
+- L1980 - `void _cancelSubForSeek() {` - performs one operation in its enclosing type or module
+- L1987 - `Future<void> seek(Duration position, {bool isSeek = false}) async {` - handles interaction, lifecycle, or playback events
+- L2011 - `Future<void> seekTo(Duration position, {bool isSeek = true}) async {` - handles interaction, lifecycle, or playback events
+- L2037 - `Future<void> setPlaybackSpeed(double speed) async {` - updates, stores, or records state
+- L2058 - `Future<void> play({` - handles interaction, lifecycle, or playback events
+- L2094 - `Future<void> pause({bool notify = true, bool isInterrupt = false}) async {` - handles interaction, lifecycle, or playback events
+- L2116 - `void hideTaskControls() {` - handles interaction, lifecycle, or playback events
+- L2126 - `void onSeekStart(int seekFrom) {` - handles interaction, lifecycle, or playback events
+- L2131 - `void onSeekEnd() {` - handles interaction, lifecycle, or playback events
+- L2143 - `Future<void> setVolume(double volume, {bool showIndicator = true}) async {` - updates, stores, or records state
+- L2172 - `void toggleVideoFit(VideoFitType value) {` - handles interaction, lifecycle, or playback events
+- L2179 - `void _initVideoFit() {` - performs one operation in its enclosing type or module
+- L2188 - `void setBackgroundPlay(bool val) {` - updates, stores, or records state
+- L2195 - `set controls(bool visible) {` - performs one operation in its enclosing type or module
+- L2204 - `void cancelLongPressTimer() {` - stops, releases, or resets state and resources
+- L2210 - `Future<void> setLongPressStatus(bool val) async {` - updates, stores, or records state
+- L2239 - `void toggleDanmaku() {` - handles interaction, lifecycle, or playback events
+- L2253 - `Future<void> onDoubleTapCenter() async {` - handles interaction, lifecycle, or playback events
+- L2267 - `void onDoubleTapSeekBackward() {` - handles interaction, lifecycle, or playback events
+- L2271 - `void onDoubleTapSeekForward() {` - handles interaction, lifecycle, or playback events
+- L2275 - `void onForward(Duration duration) {` - handles interaction, lifecycle, or playback events
+- L2279 - `void onBackward(Duration duration) {` - handles interaction, lifecycle, or playback events
+- L2283 - `void multiBackwardStart([_]) {` - performs one operation in its enclosing type or module
+- L2288 - `void multiBackwardEnd() {` - performs one operation in its enclosing type or module
+- L2297 - `void onForwardBackward(Duration duration) {` - handles interaction, lifecycle, or playback events
+- L2303 - `void doubleTapFuc(DoubleTapType type) {` - performs one operation in its enclosing type or module
+- L2324 - `void onLockControl(bool val) {` - handles interaction, lifecycle, or playback events
+- L2333 - `void _setFullScreen(bool val) {` - performs one operation in its enclosing type or module
+- L2344 - `Future<void>? changeOrientation({` - performs one operation in its enclosing type or module
+- L2377 - `Future<void> triggerFullScreen({` - performs one operation in its enclosing type or module
+- L2419 - `void addPositionListener(ValueChanged<Duration> listener) {` - updates, stores, or records state
+- L2424 - `void removePositionListener(ValueChanged<Duration> listener) =>` - stops, releases, or resets state and resources
+- L2427 - `void addStatusLister(ValueChanged<PlayerStatus> listener) {` - updates, stores, or records state
+- L2432 - `void removeStatusLister(ValueChanged<PlayerStatus> listener) =>` - stops, releases, or resets state and resources
+- L2436 - `Future<void>? makeHeartBeat(` - performs one operation in its enclosing type or module
+- L2455 - `Future<void> send() {` - performs one operation in its enclosing type or module
+- L2496 - `void setPlayRepeat(PlayRepeat type) {` - updates, stores, or records state
+- L2501 - `void putSubtitleSettings() {` - updates, stores, or records state
+- L2516 - `Future<void>? resetScreenRotation() {` - stops, releases, or resets state and resources
+- L2524 - `void onCloseAll() {` - stops, releases, or resets state and resources
+- L2531 - `void dispose() {` - stops, releases, or resets state and resources
+- L2595 - `static void updatePlayCount() {` - updates, stores, or records state
+- L2603 - `void setContinuePlayInBackground() {` - updates, stores, or records state
+- L2620 - `void updatePreviewIndex(int seconds) {` - updates, stores, or records state
+- L2640 - `void hidePreviewIfNeeded() {` - handles interaction, lifecycle, or playback events
+- L2646 - `void hidePreview() {` - handles interaction, lifecycle, or playback events
+- L2651 - `void _clearPreview() {` - performs one operation in its enclosing type or module
+- L2661 - `Future<void> getVideoShot() async {` - reads, requests, or synchronizes data
+- L2666 - `Future<void> takeScreenshot() async {` - performs one operation in its enclosing type or module
+- L2677 - `Future<void> save() async {` - updates, stores, or records state
+- L2724 - `void onPopInvokedWithResult(bool didPop, Object? result) {` - handles interaction, lifecycle, or playback events
+
+## `lib/plugin/pl_player/live_playback_recovery.dart`
+
+- L5 - **class `LivePlaybackRecovery`** - source type; see its file and CODEBASE_REFERENCE.md for boundaries
+- L23 - `void buffering(bool active, DateTime now) {` - performs one operation in its enclosing type or module
+- L34 - `bool _fragmented(DateTime now) {` - performs one operation in its enclosing type or module
+- L50 - `void reset([Duration position = Duration.zero]) {` - stops, releases, or resets state and resources
+- L60 - `void error(String event) {` - performs one operation in its enclosing type or module
+- L78 - `void eof([Duration? finalPosition]) {` - performs one operation in its enclosing type or module
+- L84 - `String? tick(Duration position, {DateTime? now}) {` - performs one operation in its enclosing type or module
 
 ## `lib/plugin/pl_player/models/audio_output_type.dart`
 
@@ -18073,6 +18093,46 @@ Handwritten sources include types and recognizable named functions/methods. Gene
 - L108 - `group('C: isBlocked 空关键词', () {` - performs one operation in its enclosing type or module
 - L109 - `test('空串关键词不吞掉所有弹幕', () {` - performs one operation in its enclosing type or module
 - L115 - `test('屏蔽 uid 仍生效', () {` - performs one operation in its enclosing type or module
+
+## `test/live_playback_recovery_test.dart`
+
+- L15 - **class `_Stream`** - source type; see its file and CODEBASE_REFERENCE.md for boundaries
+- L35 - **class `_Player`** - source type; see its file and CODEBASE_REFERENCE.md for boundaries
+- L44 - `Future<void> open(` - handles interaction, lifecycle, or playback events
+- L54 - `Future<void> play({bool synchronized = true}) async {` - handles interaction, lifecycle, or playback events
+- L59 - `Future<void> pause({bool synchronized = true}) async {}` - handles interaction, lifecycle, or playback events
+- L62 - **class `_Lock`** - source type; see its file and CODEBASE_REFERENCE.md for boundaries
+- L64 - `Future<void> enable() async {}` - performs one operation in its enclosing type or module
+- L66 - `Future<void> disable() async {}` - performs one operation in its enclosing type or module
+- L69 - `void main() {` - starts or initializes state and resources
+- L71 - `setUp(() => watch = LivePlaybackRecovery());` - starts or initializes state and resources
+- L74 - `String? tick([int seconds = 0]) => watch.tick(Duration(seconds: seconds));` - performs one operation in its enclosing type or module
+- L110 - `test('network-only errors wait for three stationary samples', () {` - performs one operation in its enclosing type or module
+- L117 - `test('a recovered premature close does not shorten a later stall window', () {` - performs one operation in its enclosing type or module
+- L128 - `test('an isolated error with advancing playback is ignored', () {` - performs one operation in its enclosing type or module
+- L152 - `expect(List.generate(60, (_) => tick()).nonNulls, [` - performs one operation in its enclosing type or module
+- L169 - `test('pause or source replacement drops pending evidence', () {` - performs one operation in its enclosing type or module
+- L185 - `void stall(int t) {` - performs one operation in its enclosing type or module
+- L214 - `setUpAll(() async {` - starts or initializes state and resources
+- L220 - `tearDownAll(() async {` - performs one operation in its enclosing type or module
+- L247 - `Future<void> emit(String prefix, String level, String text) async {` - performs one operation in its enclosing type or module
+- L279 - `expect(player.opened.map((m) => m.uri), [a, b]);` - performs one operation in its enclosing type or module
+
+## `test/live_stream_recovery_test.dart`
+
+- L22 - **class `_Player`** - source type; see its file and CODEBASE_REFERENCE.md for boundaries
+- L31 - `dynamic noSuchMethod(Invocation invocation) {` - performs one operation in its enclosing type or module
+- L45 - **class `_Room`** - source type; see its file and CODEBASE_REFERENCE.md for boundaries
+- L46 - `_Room() : super('room');` - performs one operation in its enclosing type or module
+- L54 - `void main() {` - starts or initializes state and resources
+- L57 - `setUpAll(() async {` - starts or initializes state and resources
+- L72 - `tearDownAll(() async {` - performs one operation in its enclosing type or module
+- L77 - `setUp(() {` - starts or initializes state and resources
+- L84 - `tearDown(() => PlPlayerController.setPlayCallBack(null));` - performs one operation in its enclosing type or module
+- L103 - `test('keeps signatures paired and skips invalid and repeated hosts', () {` - performs one operation in its enclosing type or module
+- L114 - `test('wraps once from the selected route and resets for a new source', () {` - performs one operation in its enclosing type or module
+- L124 - `test('respects manual route and fixed CDN override', () {` - performs one operation in its enclosing type or module
+- L169 - `test('a cancelled stream open cannot mark the room loaded', () async {` - performs one operation in its enclosing type or module
 
 ## `test/media_quality_test.dart`
 

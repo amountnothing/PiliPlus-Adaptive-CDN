@@ -1011,6 +1011,11 @@ abstract final class Pref {
       'demuxer-max-back-bytes': '0',
     };
     final sec = Pref.liveBufferSec;
+    // Keep a short jitter buffer both on first open and after underruns.
+    buffer['cache-pause'] = 'yes';
+    buffer['cache-pause-initial'] = 'yes';
+    buffer['cache-pause-wait'] = (sec > 0 ? min(sec, 1.0) : 1.0)
+        .toStringAsFixed(3);
     if (sec > 0) {
       buffer['cache-secs'] = sec.toStringAsFixed(3);
       buffer['demuxer-hysteresis-secs'] = (sec / 1.5).toStringAsFixed(3);

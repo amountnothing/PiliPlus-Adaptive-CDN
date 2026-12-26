@@ -25,6 +25,7 @@ import 'package:PiliPlus/models_new/live/live_trace/data.dart';
 import 'package:PiliPlus/pages/common/publish/publish_route.dart';
 import 'package:PiliPlus/pages/danmaku/danmaku_model.dart';
 import 'package:PiliPlus/pages/fans_medal/controller.dart';
+import 'package:PiliPlus/pages/live_room/live_stream_routes.dart';
 import 'package:PiliPlus/pages/live_room/send_danmaku/view.dart';
 import 'package:PiliPlus/plugin/pl_player/controller.dart';
 import 'package:PiliPlus/plugin/pl_player/models/data_source.dart';
@@ -49,7 +50,6 @@ import 'package:PiliPlus/utils/storage_key.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:PiliPlus/utils/theme_utils.dart';
 import 'package:PiliPlus/utils/utils.dart';
-import 'package:PiliPlus/utils/video_utils.dart';
 import 'package:canvas_danmaku/canvas_danmaku.dart';
 import 'package:collection/collection.dart';
 import 'package:easy_debounce/easy_throttle.dart';
@@ -119,15 +119,34 @@ class LiveRoomController extends GetxController
     }
   }
 
+  int _queryGeneration = 0;
+  LiveStreamRoutes? _routes;
+  String? _manualHost;
+
+  bool get _ownsPlayer =>
+      !isClosed && PlPlayerController.playOwner?.tag == heroTag;
+
   Future<void>? playerInit({
     bool autoplay = true,
     bool autoFullScreenFlag = false,
+    int? expectedManualPauseGeneration,
   }) {
-    if (videoUrl == null) {
+    final routes = _routes;
+    if (!_ownsPlayer || routes == null) {
       return null;
     }
     return plPlayerController.setDataSource(
-      NetworkSource(videoSource: videoUrl!, audioSource: null),
+      NetworkSource(videoSource: routes.url, audioSource: null),
+      expectedManualPauseGeneration: expectedManualPauseGeneration,
+      resolveLiveRecoveryUrl: (currentUrl) {
+        if (!_ownsPlayer || _routes != routes || videoUrl != currentUrl) {
+          return null;
+        }
+        final next = routes.recover(currentUrl);
+        if (next == null) return null;
+        liveUrlIndex = routes.index;
+        return videoUrl = next;
+      },
       isLive: true,
       autoplay: autoplay,
       isVertical: isVertical.value,
@@ -136,16 +155,22 @@ class LiveRoomController extends GetxController
   }
 
   Future<void> queryLiveUrl({bool autoFullScreenFlag = false}) async {
-    currentQn.value ??= .fromCode(
-      await ConnectivityUtils.isWiFi
-          ? Pref.liveQuality
-          : Pref.liveQualityCellular,
-    );
+    final generation = ++_queryGeneration;
+    final pauseGeneration = plPlayerController.manualPauseGeneration;
+    final requestedQn =
+        currentQn.value ??
+        LiveQuality.fromCode(
+          await ConnectivityUtils.isWiFi
+              ? Pref.liveQuality
+              : Pref.liveQualityCellular,
+        );
+    if (generation != _queryGeneration || isClosed) return;
     final res = await LiveHttp.liveRoomInfo(
       roomId: roomId,
-      qn: currentQn.value!.code,
+      qn: requestedQn.code,
       onlyAudio: plPlayerController.onlyPlayAudio.value,
     );
+    if (generation != _queryGeneration || !_ownsPlayer) return;
     if (res case Success(:final response)) {
       if (response.liveStatus != 1) {
         _showDialog('当前直播间未开播');
@@ -179,6 +204,7 @@ class LiveRoomController extends GetxController
           formatIndex: formatIndex,
           codecIndex: codecIndex,
           liveUrlIndex: liveUrlIndex,
+          expectedManualPauseGeneration: pauseGeneration,
         ),
         !isLoaded.value && isMainLogin ? _fetchBlockRules : null,
       );
@@ -196,10 +222,9 @@ class LiveRoomController extends GetxController
   ) async {
     final initFuture = initLiveUrl();
     fetchBlockRules?.call().ignore();
-    if (initFuture != null) {
-      await initFuture;
-    }
-    isLoaded.value = true;
+    if (initFuture == null) return;
+    await initFuture;
+    if (!isClosed) isLoaded.value = true;
   }
 
   late List<Stream> stream;
@@ -240,11 +265,14 @@ class LiveRoomController extends GetxController
     int formatIndex = 0,
     int codecIndex = 0,
     int liveUrlIndex = 0,
+    int? expectedManualPauseGeneration,
+    bool manual = false,
   }) {
+    if (!_ownsPlayer) return null;
+    ++_queryGeneration;
     this.streamIndex = streamIndex;
     this.formatIndex = formatIndex;
     this.codecIndex = codecIndex;
-    this.liveUrlIndex = liveUrlIndex;
 
     final CodecItem item = stream
         .getOrFirst(streamIndex)
@@ -252,11 +280,36 @@ class LiveRoomController extends GetxController
         .getOrFirst(formatIndex)
         .codec
         .getOrFirst(codecIndex);
+    if (item.urlInfo.isEmpty) {
+      _showDialog('无法获取播放地址');
+      return null;
+    }
+    if (manual) {
+      _manualHost = item.urlInfo[liveUrlIndex].host;
+    } else if (_manualHost != null) {
+      liveUrlIndex = item.urlInfo.indexWhere((e) => e.host == _manualHost);
+      if (liveUrlIndex < 0) _manualHost = null;
+    }
+    final routes = _routes = LiveStreamRoutes(
+      item,
+      liveUrlIndex,
+      manual: _manualHost != null,
+    );
+    this.liveUrlIndex = routes.index;
     acceptQnList = item.acceptQn;
     // 以服务端返回的码率为准
     currentQn.value = item.currentQn;
-    videoUrl = VideoUtils.getLiveCdnUrl(item, index: liveUrlIndex);
-    return playerInit()?.whenComplete(_startSizeSub);
+    final initial = videoUrl == null;
+    videoUrl = routes.url;
+    return playerInit(
+      autoplay:
+          initial ||
+          plPlayerController.playbackRequested.value ||
+          plPlayerController.playerStatus.isCompleted,
+      expectedManualPauseGeneration: expectedManualPauseGeneration,
+    )?.whenComplete(() {
+      if (_ownsPlayer && _routes == routes) _startSizeSub();
+    });
   }
 
   Future<void> queryLiveInfoH5() async {

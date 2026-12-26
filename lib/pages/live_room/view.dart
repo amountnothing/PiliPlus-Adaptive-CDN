@@ -163,8 +163,12 @@ class _LiveRoomPageState extends State<LiveRoomPage>
     plPlayerController.danmakuController = liveController.danmakuController;
     _setPlayCallBack();
     liveController.startService(startDM: false);
-    if (plPlayerController.playerStatus.isPlaying &&
-        plPlayerController.cid == null) {
+    if (liveController.videoUrl == null) {
+      // The initial address may have arrived while another page owned playback.
+      await liveController.queryLiveUrl();
+    } else if (plPlayerController.playerStatus.isPlaying &&
+        plPlayerController.cid == null &&
+        plPlayerController.dataSource.videoSource == liveController.videoUrl) {
       liveController
         ..danmakuController?.resume()
         ..startLiveMsgStream();
@@ -211,7 +215,9 @@ class _LiveRoomPageState extends State<LiveRoomPage>
     if (Platform.isAndroid && !plPlayerController.setSystemBrightness) {
       ScreenBrightnessPlatform.instance.resetApplicationScreenBrightness();
     }
-    PlPlayerController.setPlayCallBack(null);
+    if (PlPlayerController.playOwner == _playOwner) {
+      PlPlayerController.setPlayCallBack(null);
+    }
     plPlayerController
       ..removeStatusLister(playerListener)
       ..dispose();

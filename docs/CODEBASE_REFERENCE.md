@@ -207,13 +207,20 @@ flowchart LR
 - Android 原生 `MediaHelper`/`AndroidHelper` 处理媒体按键、通知/PiP 等平台动作。
 - 切到后台、锁屏、基站/网络变化不能被误当成用户暂停；系统回调也不能反向覆盖明确暂停。
 - 生命周期临时暂停恢复必须核对进入后台时的手动暂停代次；回到前台后同一媒体 5 秒仍无有效进度时，允许保留检查点重开同一数据源，不能直接用底层 `play()` 覆盖后台期间的用户暂停。
-- 禁止后台播放时，以 `playbackRequested` 记录是否需要前台恢复，不能依赖进入后台瞬间可能因 buffering 已变为 false 的底层 `playing`。自适应网络源由统一播放看门狗恢复；其他源继续使用生命周期 5 秒检查，二者不能并发重开。
+- 禁止后台播放时，以 `playbackRequested` 记录是否需要前台恢复，不能依赖进入后台瞬间可能因 buffering 已变为 false 的底层 `playing`。自适应点播和直播分别使用各自的播放监测，其他源继续使用生命周期 5 秒检查，避免并发重开。
 
 ### 9.4 原生 PiP
 
 - Android `AndroidHelper.enterPip`、`updatePipActions`、`disableAutoEnterPip` 与 `MainActivity` 生命周期共同管理系统画中画。
 - `PageUtils` 和播放器控制器发起 PiP；打开新视频/直播时旧播放实例应按产品规则关闭。
 - PiP 是系统窗口，不应依赖应用内 Overlay 模拟。
+
+### 9.5 直播恢复
+
+- `Pref.initLiveBuffer()` 仅设置直播的 MPV 缓存。首播和断流后的等待目标为 1 秒，受用户直播时长上限约束。点播 Relay 和检查点不参与直播重开。
+- 锁定的 media_kit 只将精确匹配 `ffmpeg` 等前缀的部分错误转到 `stream.error`。直播在正式版也从 `stream.log` 接收 `ffmpeg/video` 的 error、fatal，识别损坏帧后合并计数，不打印原文或交给点播恢复。
+- `lib/plugin/pl_player/live_playback_recovery.dart` 每秒观察播放进度。停滞 8 次、网络错误或 EOF 后停滞 3 次、连续 3 个采样间隔有损坏报告、启播后 30 秒内至少 3 段缓冲累计 3 秒，共用同一恢复预算。重开冷却 8 秒，最多 3 次，正常推进 30 秒重置。预算耗尽后仍可继续播放，确认 EOF 才按完成处理。
+- `PlPlayerController` 校验媒体、播放归属、暂停代次和生命周期后调用 `resolveLiveRecoveryUrl`。`lib/pages/live_room/live_stream_routes.dart` 只从本次响应的同一编码和清晰度选择签名地址，按主机去重。手动或自定义线路保持原地址。回调返回空值即放弃过期任务。恢复日志 `LiveRecovery:` 不含签名地址。
 
 ## 10. 自适应 CDN 完整链路
 
@@ -465,6 +472,7 @@ Relay 输出:  [N...........K][K+1............M]
 - Dart 格式化/静态检查：只检查改动文件或相关模块。
 - Relay/评分：`test/cdn_relay_server_test.dart`、`test/cdn_score_service_test.dart`。
 - 直播三症状（isLoaded/isLive guard/空关键词）：`test/live_fixes_test.dart`（构造控制器走 Hive + `Get.testMode` 初始化，见 `test/utils` 与该文件 setUpAll）。
+- 直播恢复与线路选择见 `test/live_playback_recovery_test.dart`、`test/live_stream_recovery_test.dart`。真机复核首帧等待、断网重连、短卡与碎块、手动线路、暂停和换房。
 - 视频工具/页面动画：对应 `video_utils`、Page Hero 测试。
 - 浏览器核心：`browser-extension/test/core.test.cjs`。
 - 浏览器真实切换仍需 Chrome/Edge 实机检查 MSE 缓冲、切屏和用户暂停。
