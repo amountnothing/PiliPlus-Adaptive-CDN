@@ -257,7 +257,7 @@ abstract final class ImageUtils {
 
   static void _collectFeedCovers(Object? item, Set<String> urls) {
     void add(String? url, [int quality = 1]) {
-      if (url?.isNotEmpty == true) urls.add(thumbnailUrl(url, quality));
+      if (url?.isNotEmpty == true) urls.add(thumbnailUrl(url, quality: quality));
     }
 
     if (item == null) return;

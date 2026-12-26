@@ -1,6 +1,6 @@
 # PiliPlus class and function index
 
-Generated: 2026-12-26 15:09:02 +01:00
+Generated: 2026-12-26 15:19:24 +01:00
 
 Handwritten sources include types and recognizable named functions/methods. Generated protobuf, JSON, and plugin registration files list top-level types only. Local closures, operators, and multiline anonymous functions remain discoverable in source.
 
@@ -10181,19 +10181,19 @@ Handwritten sources include types and recognizable named functions/methods. Gene
 
 ## `lib/pages/dlna/view.dart`
 
-- L15 - **class `DLNAPage`** - page or visual structure
-- L16 - `const DLNAPage({super.key});` - performs one operation in its enclosing type or module
-- L19 - `State<DLNAPage> createState() => _DLNAPageState();` - builds UI or state
-- L22 - **class `_DLNAPageState`** - data structure or state carrier
-- L36 - `void initState() {` - starts or initializes state and resources
-- L41 - `Future<void> _onSearch({bool isInit = false}) async {` - performs one operation in its enclosing type or module
-- L49 - `setState(() {});` - updates, stores, or records state
-- L65 - `setState(() {});` - updates, stores, or records state
-- L75 - `setState(() {` - updates, stores, or records state
-- L83 - `void dispose() {` - stops, releases, or resets state and resources
-- L93 - `Widget build(BuildContext context) {` - builds UI or state
-- L116 - `Widget _buildBody(ColorScheme colorScheme) {` - performs one operation in its enclosing type or module
-- L153 - `setState(() {});` - updates, stores, or records state
+- L14 - **class `DLNAPage`** - page or visual structure
+- L15 - `const DLNAPage({super.key});` - performs one operation in its enclosing type or module
+- L18 - `State<DLNAPage> createState() => _DLNAPageState();` - builds UI or state
+- L21 - **class `_DLNAPageState`** - data structure or state carrier
+- L35 - `void initState() {` - starts or initializes state and resources
+- L40 - `Future<void> _onSearch({bool isInit = false}) async {` - performs one operation in its enclosing type or module
+- L48 - `setState(() {});` - updates, stores, or records state
+- L64 - `setState(() {});` - updates, stores, or records state
+- L74 - `setState(() {` - updates, stores, or records state
+- L82 - `void dispose() {` - stops, releases, or resets state and resources
+- L92 - `Widget build(BuildContext context) {` - builds UI or state
+- L115 - `Widget _buildBody(ColorScheme colorScheme) {` - performs one operation in its enclosing type or module
+- L151 - `setState(() {});` - updates, stores, or records state
 
 ## `lib/pages/download/detail/view.dart`
 
@@ -17240,10 +17240,6 @@ Handwritten sources include types and recognizable named functions/methods. Gene
 - L9 - **class `DeviceUtils`** - source type; see its file and CODEBASE_REFERENCE.md for boundaries
 - L29 - `static void exitApp() {` - handles interaction, lifecycle, or playback events
 
-## `lib/utils/dlna_utils.dart`
-
-- L4 - `void normalizeLegacyDlnaControlUrls(DLNADevice device) {` - performs one operation in its enclosing type or module
-
 ## `lib/utils/duration_utils.dart`
 
 - L3 - **class `DurationUtils`** - source type; see its file and CODEBASE_REFERENCE.md for boundaries
@@ -18136,13 +18132,12 @@ Handwritten sources include types and recognizable named functions/methods. Gene
 
 ## `test/utils/dlna_utils_test.dart`
 
-- L6 - `DLNADevice deviceWithControlUrl(String path) => DLNADevice(` - performs one operation in its enclosing type or module
-- L21 - `void main() {` - starts or initializes state and resources
-- L22 - `test('legacy Lebo control URL resolves before sending a cast request', () {` - performs one operation in its enclosing type or module
-- L26 - `expect(() => device.controlURL('AVTransport'), throwsFormatException);` - performs one operation in its enclosing type or module
-- L41 - `test('standard control URLs retain their original resolution', () {` - performs one operation in its enclosing type or module
-- L56 - `test('all legacy services use the port advertised by the receiver', () {` - performs one operation in its enclosing type or module
-- L81 - `test('DIDL metadata stays escaped inside the SOAP text argument', () {` - performs one operation in its enclosing type or module
+- L5 - `DLNADevice deviceWithControlUrl(String path) => DLNADevice(` - performs one operation in its enclosing type or module
+- L20 - `void main() {` - starts or initializes state and resources
+- L21 - `test('legacy Lebo control URL resolves before sending a cast request', () {` - performs one operation in its enclosing type or module
+- L37 - `test('standard control URLs retain their original resolution', () {` - performs one operation in its enclosing type or module
+- L51 - `test('all legacy services use the port advertised by the receiver', () {` - performs one operation in its enclosing type or module
+- L75 - `test('DIDL metadata stays escaped inside the SOAP text argument', () {` - performs one operation in its enclosing type or module
 
 ## `test/utils/video_quality_select_test.dart`
 
